@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookies 🍪 — Les recettes de Clara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fff6f8;
+      --pink-light: #ffdce5;
+      --pink-soft: #ffb7cb;
+      --pink-main: #ff7aa2;
+      --pink-dark: #d94b78;
+      --choco: #5a343e;
+      --choco-soft: #855a66;
+      --white: #ffffff;
+      --shadow: 0 8px 24px rgba(255, 122, 162, 0.18);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--choco);
+      background-color: var(--bg-cream);
+      background-image:
+        linear-gradient(90deg, rgba(255, 183, 203, 0.18) 50%, transparent 50%),
+        linear-gradient(rgba(255, 183, 203, 0.18) 50%, transparent 50%);
+      background-size: 36px 36px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .sticker-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sticker {
+      position: absolute;
+      font-size: 2.2rem;
+      filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 4px 6px rgba(90, 52, 62, 0.12));
+      animation: float 6s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(var(--rot, -8deg)); }
+      50% { transform: translateY(-10px) rotate(calc(var(--rot, -8deg) + 6deg)); }
+    }
+
+    .app-layout {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar gauche */
+    .sidebar {
+      width: 280px;
+      min-width: 280px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-right: 3px dashed var(--pink-soft);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand-card {
+      text-align: center;
+      background: linear-gradient(135deg, #fff0f4, #ffe1ea);
+      border: 2px solid var(--pink-soft);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      display: block;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--pink-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+    }
+
+    .brand-title {
+      font-family: 'Pacifico', cursive;
+      color: var(--pink-dark);
+      font-size: 1.5rem;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .brand-bio {
+      font-size: 0.86rem;
+      color: var(--choco-soft);
+      font-weight: 600;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--pink-dark);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      border: 2px solid var(--pink-light);
+      background: var(--white);
+      color: var(--choco);
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: #fff0f5;
+      border-color: var(--pink-main);
+      transform: translateX(3px);
+    }
+
+    .nav-link.active {
+      background: var(--pink-main);
+      border-color: var(--pink-dark);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(255, 122, 162, 0.35);
+    }
+
+    .sommaire-box {
+      background: #fff9fb;
+      border: 2px solid var(--pink-light);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sommaire-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--choco-soft);
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sommaire-link:hover {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+    }
+
+    /* Zone principale */
+    .main-content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+    .hero-banner { padding: 28px 28px 16px; text-align: center; }
+
+    .hero-card {
+      max-width: 1050px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #ffffff, #ffe8ef);
+      border: 3px solid var(--pink-soft);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--pink-dark);
+      margin-bottom: 6px;
+    }
+
+    .hero-card p { font-size: 1.02rem; color: var(--choco-soft); font-weight: 600; }
+
+    .top-summary-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 2px dashed var(--pink-soft);
+      border-bottom: 3px solid var(--pink-light);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(255, 122, 162, 0.14);
+    }
+
+    .pill-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .pill-link {
+      text-decoration: none;
+      border: 2px solid var(--pink-light);
+      background: var(--white);
+      color: var(--choco);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .pill-link:hover { border-color: var(--pink-main); background: #fff0f5; }
+    .pill-link.active { background: var(--pink-main); border-color: var(--pink-dark); color: var(--white); }
+
+    .search-box { position: relative; min-width: 220px; flex: 0 1 260px; }
+    .search-box input {
+      width: 100%;
+      padding: 8px 14px 8px 34px;
+      border-radius: 999px;
+      border: 2px solid var(--pink-soft);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--choco);
+      background: #fff9fb;
+      outline: none;
+    }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; }
+
+    .container { max-width: 1050px; width: 100%; margin: 0 auto; padding: 24px; }
+
+    .breadcrumb {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--choco-soft);
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .breadcrumb strong { color: var(--pink-dark); }
+
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .recipe-card {
+      background: var(--white);
+      border: 2px solid var(--pink-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-6px) rotate(-0.5deg);
+      border-color: var(--pink-main);
+      box-shadow: 0 14px 28px rgba(255, 122, 162, 0.28);
+    }
+
+    .card-cover {
+      height: 125px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.6rem;
+      position: relative;
+      border-bottom: 2px dashed var(--pink-light);
+    }
+
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-title { font-size: 1.08rem; font-weight: 700; color: var(--choco); }
+    .card-desc { font-size: 0.87rem; color: var(--choco-soft); line-height: 1.45; flex: 1; }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      padding-top: 8px;
+      border-top: 1px solid #fff0f4;
+    }
+
+    /* Fiche recette papier ligné */
+    .recipe-detail {
+      display: none;
+      background-color: var(--white);
+      background-image: repeating-linear-gradient(to bottom, transparent, transparent 31px, #ffe7ef 31px, #ffe7ef 32px);
+      border: 3px solid var(--pink-soft);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .recipe-detail.active { display: block; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      border: 2px solid var(--pink-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+    .back-btn:hover { background: var(--pink-main); color: var(--white); }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 16px;
+      border-radius: 18px;
+      border: 2px dashed var(--pink-soft);
+    }
+
+    .detail-emoji {
+      font-size: 3.8rem;
+      background: #fff0f5;
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--pink-soft);
+    }
+
+    .detail-title { font-family: 'Pacifico', cursive; color: var(--pink-dark); font-size: 1.85rem; margin-bottom: 6px; }
+
+    .detail-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; }
+    .detail-box { background: rgba(255, 255, 255, 0.94); border: 2px solid var(--pink-light); border-radius: 18px; padding: 18px; }
+    .detail-box h3 { color: var(--pink-dark); font-size: 1.1rem; margin-bottom: 12px; }
+
+    .ing-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-weight: 600; font-size: 0.94rem; cursor: pointer; }
+    .ing-item input { accent-color: var(--pink-main); width: 17px; height: 17px; }
+
+    .step-list { padding-left: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .step-list li { font-size: 0.95rem; line-height: 1.55; font-weight: 600; }
+
+    .clara-note {
+      margin-top: 20px;
+      background: #fff3f7;
+      border-left: 5px solid var(--pink-main);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .app-layout { flex-direction: column; }
+      .sidebar { width: 100%; min-width: 100%; height: auto; position: static; border-right: none; border-bottom: 3px dashed var(--pink-soft); }
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sticker-bg" aria-hidden="true">
+    <span class="sticker" style="top:5%; left:3%; --rot:-12deg;">🍪</span>
+    <span class="sticker" style="top:14%; right:4%; --rot:10deg;">🎀</span>
+    <span class="sticker" style="top:45%; right:2%; --rot:-10deg;">🍫</span>
+    <span class="sticker" style="top:72%; left:2%; --rot:8deg;">🍓</span>
+    <span class="sticker" style="top:84%; right:6%; --rot:-15deg;">💖</span>
+  </div>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a href="index.html" class="brand-card">
+        <div class="avatar">🍪</div>
+        <div class="brand-title">Les recettes de Clara</div>
+        <p class="brand-bio">← Retour à l'accueil du carnet 💖</p>
+      </a>
+
+      <div>
+        <div class="sidebar-section-title">🎀 Navigation</div>
+        <div class="sidebar-links">
+          <a href="index.html" class="nav-link">🏠 Accueil</a>
+          <a href="cookies.html" class="nav-link active">🍪 Cookies (10)</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="sidebar-section-title">📖 Mes 10 Cookies</div>
+        <div class="sommaire-box" id="sommaireBox"></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="hero-banner">
+        <div class="hero-card">
+          <h1>🍪 Mes Recettes de Cookies</h1>
+          <p>10 recettes ultra moelleuses, croquantes sur les bords et 100% gourmandise ✨</p>
+        </div>
+      </header>
+
+      <nav class="top-summary-bar">
+        <div class="pill-nav">
+          <a href="index.html" class="pill-link">🏠 Accueil</a>
+          <a href="cookies.html" class="pill-link active">🍪 Tous les cookies (10)</a>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Chercher un cookie..." />
+        </div>
+      </nav>
+
+      <div class="container">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <section class="recipes-grid" id="recipesGrid"></section>
+        <article class="recipe-detail" id="recipeDetail"></article>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const COOKIE_RECIPES = [
+      {
+        id: 1,
+        title: 'Cookie chocolat noisette',
+        emoji: '🌰',
+        bg: 'linear-gradient(135deg, #f3e0d2, #ffdce5)',
+        time: '25 min',
+        diff: 'Facile',
+        desc: 'Le grand classique avec des noisettes torréfiées bien croquantes et du chocolat au lait fondant.',
+        ingredients: ['120g de beurre mou', '100g de cassonade', '1 œuf', '200g de farine', '1/2 sachet de levure', '120g de chocolat au lait', '80g de noisettes concassées'],
+        steps: [
+          'Fais torréfier les noisettes 8 minutes à 180°C puis concasse-les grossièrement.',
+          'Créme le beurre mou avec la cassonade, puis ajoute l’œuf.',
+          'Incorpore la farine, la levure, les pépites de chocolat et les noisettes.',
+          'Forme des boules sur une plaque et enfourne 10 à 11 min à 180°C.'
+        ],
+        note: 'La torréfaction des noisettes change absolument tout le goût !'
+      },
+      {
+        id: 2,
+        title: 'Cookie tout chocolat',
+        emoji: '🍫',
+        bg: 'linear-gradient(135deg, #e5d1ce, #ffd6e0)',
+        time: '25 min',
+        diff: 'Facile',
+        desc: 'Une pâte bien cacaotée façon brownie avec des pépites de chocolat noir et lait.',
+        ingredients: ['120g de beurre mou', '120g de sucre brun', '1 œuf', '180g de farine', '30g de cacao en poudre non sucré', '1/2 sachet de levure', '150g de pépites de chocolat'],
+        steps: [
+          'Mélange le beurre mou avec le sucre brun jusqu’à obtenir une pâte crémeuse.',
+          'Ajoute l’œuf, puis incorpore la farine, le cacao et la levure.',
+          'Ajoute les pépites de chocolat et forme 8 à 10 gros cookies.',
+          'Fais cuire 10 minutes à 180°C.'
+        ],
+        note: 'Une petite pincée de fleur de sel sur le dessus à la sortie du four, c’est incroyable.'
+      },
+      {
+        id: 3,
+        title: 'Cookie pistache',
+        emoji: '💚',
+        bg: 'linear-gradient(135deg, #dff5e1, #ffe4ec)',
+        time: '30 min',
+        diff: 'Facile',
+        desc: 'Hyper parfumé à la pâte de pistache avec des éclats de pistaches et du chocolat blanc.',
+        ingredients: ['110g de beurre mou', '90g de sucre', '1 œuf', '2 c.à.s de pâte de pistache', '200g de farine', '1/2 sachet de levure', '80g de pistaches concassées', '80g de chocolat blanc'],
+        steps: [
+          'Fouette le beurre mou, le sucre et la pâte de pistache.',
+          'Ajoute l’œuf, puis la farine et la levure.',
+          'Incorpore les pistaches concassées et le chocolat blanc coupé en morceaux.',
+          'Enfourne 10 à 11 min à 180°C.'
+        ],
+        note: 'Tu peux mettre une petite cuillère de crème de pistache au centre pour un cœur coulant !'
+      },
+      {
+        id: 4,
+        title: 'Cookie Kinder Bueno',
+        emoji: '🧸',
+        bg: 'linear-gradient(135deg, #fae5d3, #ffdce5)',
+        time: '30 min',
+        diff: 'Facile',
+        desc: 'Ultra gourmand avec des morceaux de Kinder Bueno et une pâte vanille-noisette.',
+        ingredients: ['120g de beurre mou', '100g de cassonade', '1 œuf', '210g de farine', '1/2 sachet de levure', '3 paquets de Kinder Bueno (6 barres)', '80g de pépites de chocolat au lait'],
+        steps: [
+          'Mélange le beurre mou et la cassonade, puis ajoute l’œuf.',
+          'Incorpore la farine, la levure et les pépites de chocolat au lait.',
+          'Forme les boules de pâte en insérant des morceaux de Kinder Bueno.',
+          'Enfourne 10 minutes à 180°C et ajoute un carré de Bueno sur le dessus encore chaud.'
+        ],
+        note: 'Mon cookie préféré pour un goûter devant une série 💕'
+      },
+      {
+        id: 5,
+        title: 'Cookie framboise chocolat blanc',
+        emoji: '🍓',
+        bg: 'linear-gradient(135deg, #ffd6e5, #fff0f5)',
+        time: '30 min',
+        diff: 'Facile',
+        desc: 'Un cookie tout doux et fruité, super joli avec sa touche rosée et ses pépites blanches.',
+        ingredients: ['120g de beurre mou', '100g de sucre blanc', '1 œuf', '200g de farine', '1/2 sachet de levure', '120g de chocolat blanc', '100g de framboises fraîches ou surgelées'],
+        steps: [
+          'Créme le beurre mou et le sucre, puis ajoute l’œuf.',
+          'Incorpore la farine, la levure et le chocolat blanc concassé.',
+          'Ajoute délicatement les framboises à la fin pour ne pas trop les écraser.',
+          'Cuire 11 à 12 min à 180°C.'
+        ],
+        note: 'Si tu utilises des framboises surgelées, ne les décongèle pas avant de les mettre dans la pâte.'
+      },
+      {
+        id: 6,
+        title: 'Cookie noix de pécan caramel',
+        emoji: '🍯',
+        bg: 'linear-gradient(135deg, #ffecd2, #ffdde1)',
+        time: '30 min',
+        diff: 'Facile',
+        desc: 'Des notes caramélisées irrésistibles avec des noix de pécan croquantes et des éclats de caramel.',
+        ingredients: ['125g de beurre mou', '110g de cassonade', '1 œuf', '210g de farine', '1/2 sachet de levure', '90g de noix de pécan', '80g de pépites de caramel beurre salé'],
+        steps: [
+          'Mélange le beurre mou et la cassonade, puis ajoute l’œuf.',
+          'Incorpore la farine et la levure.',
+          'Ajoute les noix de pécan concassées et les pépites de caramel.',
+          'Enfourne 10 à 11 min à 180°C.'
+        ],
+        note: 'Un filet de caramel beurre salé par-dessus juste avant de servir !'
+      },
+      {
+        id: 7,
+        title: 'Cookie Ferrero Rocher',
+        emoji: '✨',
+        bg: 'linear-gradient(135deg, #efe0d5, #ffe2e8)',
+        time: '35 min',
+        diff: 'Moyen',
+        desc: 'Chic et ultra gourmand avec un Ferrero Rocher caché au cœur du cookie.',
+        ingredients: ['120g de beurre mou', '100g de cassonade', '1 œuf', '190g de farine', '20g de cacao', '1/2 sachet de levure', '8 Ferrero Rocher', '60g de noisettes concassées'],
+        steps: [
+          'Mélange le beurre, la cassonade et l’œuf, puis ajoute farine, cacao et levure.',
+          'Enrobe chaque Ferrero Rocher avec une boule de pâte bien fermée.',
+          'Roule légèrement le dessus dans les noisettes concassées.',
+          'Enfourne 11 minutes à 180°C.'
+        ],
+        note: 'Place les Ferrero au frigo 15 min avant pour que ce soit encore plus facile à enrober.'
+      },
+      {
+        id: 8,
+        title: 'Cookie red velvet',
+        emoji: '❤️',
+        bg: 'linear-gradient(135deg, #ffd1dc, #ffeef2)',
+        time: '30 min',
+        diff: 'Facile',
+        desc: 'Un joli cookie rouge velours tout girly au léger goût cacao et pépites de chocolat blanc.',
+        ingredients: ['120g de beurre mou', '110g de sucre', '1 œuf', '190g de farine', '15g de cacao non sucré', '1/2 sachet de levure', 'Colorant alimentaire rouge', '120g de pépites de chocolat blanc'],
+        steps: [
+          'Fouette le beurre mou, le sucre, l’œuf et le colorant rouge.',
+          'Ajoute la farine, le cacao et la levure.',
+          'Incorpore les pépites de chocolat blanc.',
+          'Forme des boules et cuis 10 minutes à 180°C.'
+        ],
+        note: 'Le contraste du rouge velours et du chocolat blanc est juste trop mignon !'
+      },
+      {
+        id: 9,
+        title: 'Cookie cœur fondant chocolat',
+        emoji: '🫠',
+        bg: 'linear-gradient(135deg, #ead6d3, #ffd9e6)',
+        time: '35 min',
+        diff: 'Moyen',
+        desc: 'Un cœur coulant ultra gourmand à la pâte à tartiner qui dégouline à la première bouchée.',
+        ingredients: ['120g de beurre mou', '100g de cassonade', '1 œuf', '210g de farine', '1/2 sachet de levure', '100g de pépites de chocolat noir', '8 c.à.c de pâte à tartiner'],
+        steps: [
+          'Dépose 8 petits tas de pâte à tartiner sur une feuille sulfurisée et mets-les 20 min au congélateur.',
+          'Prépare la pâte à cookie classique avec beurre, sucre, œuf, farine, levure et pépites.',
+          'Aplatis chaque boule, place un palet glacé au centre et referme bien.',
+          'Enfourne 10 à 11 min à 180°C et déguste tiède.'
+        ],
+        note: 'Congeler la pâte à tartiner avant, c’est le secret pour un cœur vraiment coulant.'
+      },
+      {
+        id: 10,
+        title: 'Cookie beurre de cacahuète',
+        emoji: '🥜',
+        bg: 'linear-gradient(135deg, #f9e4c8, #ffe0eb)',
+        time: '25 min',
+        diff: 'Facile',
+        desc: 'Fondant, parfumé et super réconfortant, avec le petit motif quadrillé à la fourchette.',
+        ingredients: ['100g de beurre mou', '130g de beurre de cacahuète', '110g de cassonade', '1 œuf', '180g de farine', '1/2 sachet de levure', '80g de pépites de chocolat noir (optionnel)'],
+        steps: [
+          'Mélange ensemble le beurre mou, le beurre de cacahuète et la cassonade.',
+          'Ajoute l’œuf, puis incorpore la farine, la levure et les pépites.',
+          'Forme des boules sur la plaque et appuie légèrement dessus avec une fourchette.',
+          'Enfourne 10 minutes à 180°C.'
+        ],
+        note: 'Laisse-les bien tiédir 5 minutes sur la plaque avant de les déplacer.'
+      }
+    ];
+
+    let searchTerm = '';
+    const sommaireBoxEl = document.getElementById('sommaireBox');
+    const recipesGridEl = document.getElementById('recipesGrid');
+    const recipeDetailEl = document.getElementById('recipeDetail');
+    const breadcrumbEl = document.getElementById('breadcrumb');
+    const searchInputEl = document.getElementById('searchInput');
+
+    function renderSommaire() {
+      sommaireBoxEl.innerHTML = COOKIE_RECIPES.map(r => `
+        <button class="sommaire-link" onclick="openRecipe(${r.id})">${r.emoji} ${r.title}</button>
+      `).join('');
+    }
+
+    function renderRecipes() {
+      const filtered = COOKIE_RECIPES.filter(r =>
+        r.title.toLowerCase().includes(searchTerm) || r.desc.toLowerCase().includes(searchTerm)
+      );
+
+      breadcrumbEl.innerHTML = `
+        <span><a href="index.html" style="color:inherit;text-decoration:none;">Accueil</a> &gt; <strong>🍪 Cookies</strong></span>
+        <span>${filtered.length} recette${filtered.length > 1 ? 's' : ''}</span>
+      `;
+
+      recipesGridEl.innerHTML = filtered.map(r => `
+        <div class="recipe-card" onclick="openRecipe(${r.id})">
+          <div class="card-cover" style="background: ${r.bg}"><span>${r.emoji}</span></div>
+          <div class="card-body">
+            <h2 class="card-title">${r.title}</h2>
+            <p class="card-desc">${r.desc}</p>
+            <div class="card-meta"><span>⏱ ${r.time}</span><span>⭐ ${r.diff}</span></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openRecipe(id) {
+      const r = COOKIE_RECIPES.find(item => item.id === id);
+      if (!r) return;
+      recipesGridEl.style.display = 'none';
+      breadcrumbEl.innerHTML = `<span><a href="index.html" style="color:inherit;text-decoration:none;">Accueil</a> &gt; Cookies &gt; <strong>${r.title}</strong></span>`;
+      recipeDetailEl.innerHTML = `
+        <button class="back-btn" onclick="closeRecipe()">← Retour aux 10 cookies</button>
+        <div class="detail-header">
+          <div class="detail-emoji">${r.emoji}</div>
+          <div>
+            <h2 class="detail-title">${r.title}</h2>
+            <p style="font-weight:700; color:var(--choco-soft);">⏱ ${r.time} &nbsp;•&nbsp; ⭐ ${r.diff} &nbsp;•&nbsp; 🍪 Cookies</p>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-box">
+            <h3>🛒 Ingrédients</h3>
+            ${r.ingredients.map(ing => `
+              <label class="ing-item"><input type="checkbox" /><span>${ing}</span></label>
+            `).join('')}
+          </div>
+          <div class="detail-box">
+            <h3>👩‍🍳 Préparation</h3>
+            <ol class="step-list">${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+          </div>
+        </div>
+        <div class="clara-note">💖 <strong>Le petit mot de Clara :</strong> ${r.note}</div>
+      `;
+      recipeDetailEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeRecipe() {
+      recipeDetailEl.classList.remove('active');
+      recipesGridEl.style.display = 'grid';
+      renderRecipes();
+    }
+
+    searchInputEl.addEventListener('input', (e) => {
+      searchTerm = e.target.value.toLowerCase().trim();
+      recipeDetailEl.classList.remove('active');
+      recipesGridEl.style.display = 'grid';
+      renderRecipes();
+    });
+
+    renderSommaire();
+    renderRecipes();
+  </script>
+</body>
+</html>

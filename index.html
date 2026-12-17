@@ -934,6 +934,7 @@
     const searchInputEl = document.getElementById('searchInput');
 
     function getCount(catId) {
+      if (catId === 'cookies') return 10;
       if (catId === 'all') return RECIPES.length;
       return RECIPES.filter(r => r.cat === catId).length;
     }
@@ -959,6 +960,14 @@
     function renderSommaire() {
       const groups = CATEGORIES.filter(c => c.id !== 'all');
       sommaireBoxEl.innerHTML = groups.map(g => {
+        if (g.id === 'cookies') {
+          return `
+            <div class="sommaire-group">
+              <div class="sommaire-group-title">${g.emoji} ${g.label}</div>
+              <button class="sommaire-link" onclick="window.location.href='cookies.html'">• Voir mes 10 recettes de cookies →</button>
+            </div>
+          `;
+        }
         const items = RECIPES.filter(r => r.cat === g.id);
         return `
           <div class="sommaire-group">
@@ -972,6 +981,10 @@
     }
 
     function selectCategory(catId) {
+      if (catId === 'cookies') {
+        window.location.href = 'cookies.html';
+        return;
+      }
       activeCat = catId;
       recipeDetailEl.classList.remove('active');
       recipesGridEl.style.display = 'grid';
@@ -1000,7 +1013,7 @@
       recipesGridEl.innerHTML = filtered.map(r => {
         const catInfo = CATEGORIES.find(c => c.id === r.cat);
         return `
-          <div class="recipe-card" onclick="openRecipe(${r.id})">
+          <div class="recipe-card" onclick="${r.cat === 'cookies' ? "window.location.href='cookies.html'" : `openRecipe(${r.id})`}">
             <div class="card-cover" style="background: ${r.bg}">
               <span class="card-cat-tag">${catInfo.emoji} ${catInfo.label}</span>
               <span>${r.emoji}</span>

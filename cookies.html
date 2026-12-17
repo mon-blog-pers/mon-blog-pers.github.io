@@ -306,13 +306,21 @@
     }
 
     .card-cover {
-      height: 125px;
+      height: 175px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 3.6rem;
       position: relative;
       border-bottom: 2px dashed var(--pink-light);
+      overflow: hidden;
+    }
+
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -369,16 +377,25 @@
       border: 2px dashed var(--pink-soft);
     }
 
-    .detail-emoji {
-      font-size: 3.8rem;
-      background: #fff0f5;
-      width: 92px;
-      height: 92px;
+    .detail-photo {
+      width: 140px;
+      height: 140px;
       border-radius: 22px;
+      background: #fff0f5;
+      border: 2px solid var(--pink-soft);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid var(--pink-soft);
+      font-size: 3.8rem;
+      flex-shrink: 0;
+    }
+
+    .detail-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .detail-title { font-family: 'Pacifico', cursive; color: var(--pink-dark); font-size: 1.85rem; margin-bottom: 6px; }
@@ -473,6 +490,7 @@
       {
         id: 1,
         title: 'Cookie chocolat noisette',
+        image: 'chocolat-noisette.jpg',
         emoji: '🌰',
         bg: 'linear-gradient(135deg, #f3e0d2, #ffdce5)',
         time: '25 min',
@@ -490,6 +508,7 @@
       {
         id: 2,
         title: 'Cookie tout chocolat',
+        image: 'tout-chocolat.jpg',
         emoji: '🍫',
         bg: 'linear-gradient(135deg, #e5d1ce, #ffd6e0)',
         time: '25 min',
@@ -507,6 +526,7 @@
       {
         id: 3,
         title: 'Cookie pistache',
+        image: 'pistache.jpg',
         emoji: '💚',
         bg: 'linear-gradient(135deg, #dff5e1, #ffe4ec)',
         time: '30 min',
@@ -524,6 +544,7 @@
       {
         id: 4,
         title: 'Cookie Kinder Bueno',
+        image: 'kinder-bueno.jpg',
         emoji: '🧸',
         bg: 'linear-gradient(135deg, #fae5d3, #ffdce5)',
         time: '30 min',
@@ -541,6 +562,7 @@
       {
         id: 5,
         title: 'Cookie framboise chocolat blanc',
+        image: 'framboise-chocolat-blanc.jpg',
         emoji: '🍓',
         bg: 'linear-gradient(135deg, #ffd6e5, #fff0f5)',
         time: '30 min',
@@ -558,6 +580,7 @@
       {
         id: 6,
         title: 'Cookie noix de pécan caramel',
+        image: 'noix-de-pecan-caramel.jpg',
         emoji: '🍯',
         bg: 'linear-gradient(135deg, #ffecd2, #ffdde1)',
         time: '30 min',
@@ -575,6 +598,7 @@
       {
         id: 7,
         title: 'Cookie Ferrero Rocher',
+        image: 'ferrero-rocher.jpg',
         emoji: '✨',
         bg: 'linear-gradient(135deg, #efe0d5, #ffe2e8)',
         time: '35 min',
@@ -592,6 +616,7 @@
       {
         id: 8,
         title: 'Cookie red velvet',
+        image: 'red-velvet.jpg',
         emoji: '❤️',
         bg: 'linear-gradient(135deg, #ffd1dc, #ffeef2)',
         time: '30 min',
@@ -609,6 +634,7 @@
       {
         id: 9,
         title: 'Cookie cœur fondant chocolat',
+        image: 'coeur-fondant-chocolat.jpg',
         emoji: '🫠',
         bg: 'linear-gradient(135deg, #ead6d3, #ffd9e6)',
         time: '35 min',
@@ -626,6 +652,7 @@
       {
         id: 10,
         title: 'Cookie beurre de cacahuète',
+        image: 'beurre-de-cacahuete.jpg',
         emoji: '🥜',
         bg: 'linear-gradient(135deg, #f9e4c8, #ffe0eb)',
         time: '25 min',
@@ -667,7 +694,10 @@
 
       recipesGridEl.innerHTML = filtered.map(r => `
         <div class="recipe-card" onclick="openRecipe(${r.id})">
-          <div class="card-cover" style="background: ${r.bg}"><span>${r.emoji}</span></div>
+          <div class="card-cover" style="background: ${r.bg}">
+            <img src="${r.image}" alt="${r.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+            <span style="display:none;">${r.emoji}</span>
+          </div>
           <div class="card-body">
             <h2 class="card-title">${r.title}</h2>
             <p class="card-desc">${r.desc}</p>
@@ -685,7 +715,10 @@
       recipeDetailEl.innerHTML = `
         <button class="back-btn" onclick="closeRecipe()">← Retour aux 10 cookies</button>
         <div class="detail-header">
-          <div class="detail-emoji">${r.emoji}</div>
+          <div class="detail-photo">
+            <img src="${r.image}" alt="${r.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+            <span style="display:none;">${r.emoji}</span>
+          </div>
           <div>
             <h2 class="detail-title">${r.title}</h2>
             <p style="font-weight:700; color:var(--choco-soft);">⏱ ${r.time} &nbsp;•&nbsp; ⭐ ${r.diff} &nbsp;•&nbsp; 🍪 Cookies</p>

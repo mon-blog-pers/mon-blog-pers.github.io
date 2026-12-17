@@ -370,7 +370,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 18px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       background: rgba(255, 255, 255, 0.92);
       padding: 16px;
       border-radius: 18px;
@@ -400,12 +400,88 @@
 
     .detail-title { font-family: 'Pacifico', cursive; color: var(--pink-dark); font-size: 1.85rem; margin-bottom: 6px; }
 
+    /* Barre de réglage du nombre de cookies */
+    .servings-bar {
+      background: linear-gradient(135deg, #fff0f5, #ffe3ec);
+      border: 2px solid var(--pink-soft);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(255, 122, 162, 0.14);
+    }
+
+    .servings-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--choco);
+    }
+
+    .servings-badge {
+      background: var(--pink-main);
+      color: var(--white);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      box-shadow: 0 3px 8px rgba(255, 122, 162, 0.35);
+    }
+
+    .servings-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--pink-dark);
+    }
+
+    .servings-slider {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 2px solid var(--pink-soft);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .servings-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--pink-dark);
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 8px rgba(217, 75, 120, 0.4);
+      cursor: pointer;
+    }
+
+    .servings-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--pink-dark);
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 8px rgba(217, 75, 120, 0.4);
+      cursor: pointer;
+    }
+
     .detail-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; }
     .detail-box { background: rgba(255, 255, 255, 0.94); border: 2px solid var(--pink-light); border-radius: 18px; padding: 18px; }
     .detail-box h3 { color: var(--pink-dark); font-size: 1.1rem; margin-bottom: 12px; }
 
     .ing-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-weight: 600; font-size: 0.94rem; cursor: pointer; }
     .ing-item input { accent-color: var(--pink-main); width: 17px; height: 17px; }
+    .ing-qty { color: var(--pink-dark); font-weight: 700; }
 
     .step-list { padding-left: 20px; display: flex; flex-direction: column; gap: 12px; }
     .step-list li { font-size: 0.95rem; line-height: 1.55; font-weight: 600; }
@@ -489,6 +565,7 @@
     const COOKIE_RECIPES = [
       {
         id: 1,
+        baseCookies: 8,
         title: 'Cookie chocolat noisette',
         image: 'chocolat-noisette.jpg',
         emoji: '🌰',
@@ -507,6 +584,7 @@
       },
       {
         id: 2,
+        baseCookies: 8,
         title: 'Cookie tout chocolat',
         image: 'tout-chocolat.jpg',
         emoji: '🍫',
@@ -518,13 +596,14 @@
         steps: [
           'Mélange le beurre mou avec le sucre brun jusqu’à obtenir une pâte crémeuse.',
           'Ajoute l’œuf, puis incorpore la farine, le cacao et la levure.',
-          'Ajoute les pépites de chocolat et forme 8 à 10 gros cookies.',
+          'Ajoute les pépites de chocolat et forme les boules de cookies.',
           'Fais cuire 10 minutes à 180°C.'
         ],
         note: 'Une petite pincée de fleur de sel sur le dessus à la sortie du four, c’est incroyable.'
       },
       {
         id: 3,
+        baseCookies: 8,
         title: 'Cookie pistache',
         image: 'pistache.jpg',
         emoji: '💚',
@@ -543,6 +622,7 @@
       },
       {
         id: 4,
+        baseCookies: 8,
         title: 'Cookie Kinder Bueno',
         image: 'kinder-bueno.jpg',
         emoji: '🧸',
@@ -550,7 +630,7 @@
         time: '30 min',
         diff: 'Facile',
         desc: 'Ultra gourmand avec des morceaux de Kinder Bueno et une pâte vanille-noisette.',
-        ingredients: ['120g de beurre mou', '100g de cassonade', '1 œuf', '210g de farine', '1/2 sachet de levure', '3 paquets de Kinder Bueno (6 barres)', '80g de pépites de chocolat au lait'],
+        ingredients: ['120g de beurre mou', '100g de cassonade', '1 œuf', '210g de farine', '1/2 sachet de levure', '6 barres de Kinder Bueno', '80g de pépites de chocolat au lait'],
         steps: [
           'Mélange le beurre mou et la cassonade, puis ajoute l’œuf.',
           'Incorpore la farine, la levure et les pépites de chocolat au lait.',
@@ -561,6 +641,7 @@
       },
       {
         id: 5,
+        baseCookies: 8,
         title: 'Cookie framboise chocolat blanc',
         image: 'framboise-chocolat-blanc.jpg',
         emoji: '🍓',
@@ -579,6 +660,7 @@
       },
       {
         id: 6,
+        baseCookies: 8,
         title: 'Cookie noix de pécan caramel',
         image: 'noix-de-pecan-caramel.jpg',
         emoji: '🍯',
@@ -597,6 +679,7 @@
       },
       {
         id: 7,
+        baseCookies: 8,
         title: 'Cookie Ferrero Rocher',
         image: 'ferrero-rocher.jpg',
         emoji: '✨',
@@ -615,6 +698,7 @@
       },
       {
         id: 8,
+        baseCookies: 8,
         title: 'Cookie red velvet',
         image: 'red-velvet.jpg',
         emoji: '❤️',
@@ -633,6 +717,7 @@
       },
       {
         id: 9,
+        baseCookies: 8,
         title: 'Cookie cœur fondant chocolat',
         image: 'coeur-fondant-chocolat.jpg',
         emoji: '🫠',
@@ -642,7 +727,7 @@
         desc: 'Un cœur coulant ultra gourmand à la pâte à tartiner qui dégouline à la première bouchée.',
         ingredients: ['120g de beurre mou', '100g de cassonade', '1 œuf', '210g de farine', '1/2 sachet de levure', '100g de pépites de chocolat noir', '8 c.à.c de pâte à tartiner'],
         steps: [
-          'Dépose 8 petits tas de pâte à tartiner sur une feuille sulfurisée et mets-les 20 min au congélateur.',
+          'Dépose des petits tas de pâte à tartiner sur une feuille sulfurisée et mets-les 20 min au congélateur.',
           'Prépare la pâte à cookie classique avec beurre, sucre, œuf, farine, levure et pépites.',
           'Aplatis chaque boule, place un palet glacé au centre et referme bien.',
           'Enfourne 10 à 11 min à 180°C et déguste tiède.'
@@ -651,6 +736,7 @@
       },
       {
         id: 10,
+        baseCookies: 8,
         title: 'Cookie beurre de cacahuète',
         image: 'beurre-de-cacahuete.jpg',
         emoji: '🥜',
@@ -675,6 +761,44 @@
     const recipeDetailEl = document.getElementById('recipeDetail');
     const breadcrumbEl = document.getElementById('breadcrumb');
     const searchInputEl = document.getElementById('searchInput');
+
+    function formatQuantity(value) {
+      if (Number.isInteger(value)) return value.toString();
+      const rounded = Math.round(value * 10) / 10;
+      return rounded.toString().replace('.', ',');
+    }
+
+    function scaleIngredient(text, factor) {
+      // Gère les fractions en début de chaîne (ex: "1/2 sachet de levure")
+      const fractionMatch = text.match(/^(\d+)\/(\d+)(\s+.*)$/);
+      if (fractionMatch) {
+        const num = parseFloat(fractionMatch[1]);
+        const den = parseFloat(fractionMatch[2]);
+        const scaled = (num / den) * factor;
+        return `<span class="ing-qty">${formatQuantity(scaled)}</span>${fractionMatch[3]}`;
+      }
+
+      // Gère les nombres entiers ou décimaux en début de chaîne (ex: "120g de beurre")
+      const numberMatch = text.match(/^(\d+(?:[.,]\d+)?)(\s*[a-zA-Zéèêàç.]*\s*.*)$/);
+      if (numberMatch) {
+        const val = parseFloat(numberMatch[1].replace(',', '.'));
+        const scaled = val * factor;
+        return `<span class="ing-qty">${formatQuantity(scaled)}</span>${numberMatch[2]}`;
+      }
+
+      // Aucun chiffre au début (ex: "Colorant alimentaire rouge")
+      return text;
+    }
+
+    function renderIngredientsList(recipe, currentCount) {
+      const factor = currentCount / recipe.baseCookies;
+      return recipe.ingredients.map(ing => `
+        <label class="ing-item">
+          <input type="checkbox" />
+          <span>${scaleIngredient(ing, factor)}</span>
+        </label>
+      `).join('');
+    }
 
     function renderSommaire() {
       sommaireBoxEl.innerHTML = COOKIE_RECIPES.map(r => `
@@ -701,7 +825,7 @@
           <div class="card-body">
             <h2 class="card-title">${r.title}</h2>
             <p class="card-desc">${r.desc}</p>
-            <div class="card-meta"><span>⏱ ${r.time}</span><span>⭐ ${r.diff}</span></div>
+            <div class="card-meta"><span>⏱ ${r.time}</span><span>🍪 ${r.baseCookies} cookies</span></div>
           </div>
         </div>
       `).join('');
@@ -721,15 +845,26 @@
           </div>
           <div>
             <h2 class="detail-title">${r.title}</h2>
-            <p style="font-weight:700; color:var(--choco-soft);">⏱ ${r.time} &nbsp;•&nbsp; ⭐ ${r.diff} &nbsp;•&nbsp; 🍪 Cookies</p>
+            <p style="font-weight:700; color:var(--choco-soft);">⏱ ${r.time} &nbsp;•&nbsp; ⭐ ${r.diff} &nbsp;•&nbsp; 🍪 Recette de base : ${r.baseCookies} cookies</p>
           </div>
         </div>
+
+        <div class="servings-bar">
+          <div class="servings-top">
+            <span>🎀 Ajuste les quantités selon le nombre de cookies :</span>
+            <span class="servings-badge" id="servingsLabel">${r.baseCookies} cookies</span>
+          </div>
+          <div class="servings-slider-wrap">
+            <span>2</span>
+            <input type="range" id="servingsSlider" class="servings-slider" min="2" max="30" step="1" value="${r.baseCookies}" />
+            <span>30</span>
+          </div>
+        </div>
+
         <div class="detail-grid">
           <div class="detail-box">
             <h3>🛒 Ingrédients</h3>
-            ${r.ingredients.map(ing => `
-              <label class="ing-item"><input type="checkbox" /><span>${ing}</span></label>
-            `).join('')}
+            <div id="ingredientsList">${renderIngredientsList(r, r.baseCookies)}</div>
           </div>
           <div class="detail-box">
             <h3>👩‍🍳 Préparation</h3>
@@ -738,6 +873,17 @@
         </div>
         <div class="clara-note">💖 <strong>Le petit mot de Clara :</strong> ${r.note}</div>
       `;
+
+      const slider = document.getElementById('servingsSlider');
+      const label = document.getElementById('servingsLabel');
+      const ingContainer = document.getElementById('ingredientsList');
+
+      slider.addEventListener('input', () => {
+        const count = parseInt(slider.value, 10);
+        label.textContent = `${count} cookie${count > 1 ? 's' : ''}`;
+        ingContainer.innerHTML = renderIngredientsList(r, count);
+      });
+
       recipeDetailEl.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }

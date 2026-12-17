@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les recettes de Clara 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fff6f8;
+      --pink-light: #ffdce5;
+      --pink-soft: #ffb7cb;
+      --pink-main: #ff7aa2;
+      --pink-dark: #d94b78;
+      --choco: #5a343e;
+      --choco-soft: #855a66;
+      --white: #ffffff;
+      --shadow: 0 8px 24px rgba(255, 122, 162, 0.18);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--choco);
+      background-color: var(--bg-cream);
+      background-image:
+        linear-gradient(90deg, rgba(255, 183, 203, 0.18) 50%, transparent 50%),
+        linear-gradient(rgba(255, 183, 203, 0.18) 50%, transparent 50%);
+      background-size: 36px 36px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Stickers flottants */
+    .sticker-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sticker {
+      position: absolute;
+      font-size: 2.2rem;
+      filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 4px 6px rgba(90, 52, 62, 0.12));
+      animation: float 6s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(var(--rot, -8deg)); }
+      50% { transform: translateY(-10px) rotate(calc(var(--rot, -8deg) + 6deg)); }
+    }
+
+    /* Layout principal */
+    .app-layout {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar gauche */
+    .sidebar {
+      width: 280px;
+      min-width: 280px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-right: 3px dashed var(--pink-soft);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand-card {
+      text-align: center;
+      background: linear-gradient(135deg, #fff0f4, #ffe1ea);
+      border: 2px solid var(--pink-soft);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--pink-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      box-shadow: 0 4px 12px rgba(255, 122, 162, 0.25);
+    }
+
+    .brand-title {
+      font-family: 'Pacifico', cursive;
+      color: var(--pink-dark);
+      font-size: 1.55rem;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .brand-bio {
+      font-size: 0.88rem;
+      color: var(--choco-soft);
+      font-weight: 600;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--pink-dark);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sidebar-cats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid var(--pink-light);
+      background: var(--white);
+      color: var(--choco);
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover {
+      background: #fff0f5;
+      border-color: var(--pink-main);
+      transform: translateX(3px);
+    }
+
+    .cat-btn.active {
+      background: var(--pink-main);
+      border-color: var(--pink-dark);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(255, 122, 162, 0.35);
+    }
+
+    .badge {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cat-btn.active .badge {
+      background: var(--white);
+      color: var(--pink-dark);
+    }
+
+    /* Sommaire du carnet */
+    .sommaire-box {
+      background: #fff9fb;
+      border: 2px solid var(--pink-light);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .sommaire-group {
+      margin-bottom: 10px;
+    }
+
+    .sommaire-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .sommaire-group-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      margin-bottom: 4px;
+    }
+
+    .sommaire-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--choco-soft);
+      padding: 3px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sommaire-link:hover {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+    }
+
+    /* Zone principale */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Grand bandeau titre */
+    .hero-banner {
+      padding: 28px 28px 16px;
+      text-align: center;
+    }
+
+    .hero-card {
+      max-width: 1050px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #ffffff, #ffe8ef);
+      border: 3px solid var(--pink-soft);
+      border-radius: 26px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .hero-card h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--pink-dark);
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 0 #fff;
+    }
+
+    .hero-card p {
+      font-size: 1.05rem;
+      color: var(--choco-soft);
+      font-weight: 600;
+    }
+
+    /* Bandeau sommaire horizontal sticky */
+    .top-summary-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 2px dashed var(--pink-soft);
+      border-bottom: 3px solid var(--pink-light);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(255, 122, 162, 0.14);
+    }
+
+    .pill-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      border: 2px solid var(--pink-light);
+      background: var(--white);
+      color: var(--choco);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--pink-main);
+      background: #fff0f5;
+      transform: translateY(-2px);
+    }
+
+    .pill-btn.active {
+      background: var(--pink-main);
+      border-color: var(--pink-dark);
+      color: var(--white);
+      box-shadow: 0 4px 10px rgba(255, 122, 162, 0.35);
+    }
+
+    .pill-count {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .pill-btn.active .pill-count {
+      background: var(--white);
+      color: var(--pink-dark);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 220px;
+      flex: 0 1 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 14px 8px 34px;
+      border-radius: 999px;
+      border: 2px solid var(--pink-soft);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--choco);
+      background: #fff9fb;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--pink-dark);
+      background: var(--white);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+    }
+
+    /* Contenu & Grille */
+    .container {
+      max-width: 1050px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .breadcrumb {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--choco-soft);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .breadcrumb strong {
+      color: var(--pink-dark);
+    }
+
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .recipe-card {
+      background: var(--white);
+      border: 2px solid var(--pink-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-6px) rotate(-0.5deg);
+      border-color: var(--pink-main);
+      box-shadow: 0 14px 28px rgba(255, 122, 162, 0.28);
+    }
+
+    .card-cover {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.8rem;
+      position: relative;
+      border-bottom: 2px dashed var(--pink-light);
+    }
+
+    .card-cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--pink-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pink-soft);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--choco);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--choco-soft);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      padding-top: 8px;
+      border-top: 1px solid #fff0f4;
+    }
+
+    /* Fiche recette papier ligné */
+    .recipe-detail {
+      display: none;
+      background-color: var(--white);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 31px,
+        #ffe7ef 31px,
+        #ffe7ef 32px
+      );
+      border: 3px solid var(--pink-soft);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .recipe-detail.active {
+      display: block;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      border: 2px solid var(--pink-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .back-btn:hover {
+      background: var(--pink-main);
+      color: var(--white);
+    }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 16px;
+      border-radius: 18px;
+      border: 2px dashed var(--pink-soft);
+    }
+
+    .detail-emoji {
+      font-size: 4rem;
+      background: #fff0f5;
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--pink-soft);
+    }
+
+    .detail-title {
+      font-family: 'Pacifico', cursive;
+      color: var(--pink-dark);
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 24px;
+    }
+
+    .detail-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--pink-light);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .detail-box h3 {
+      color: var(--pink-dark);
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .ing-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .ing-item input {
+      accent-color: var(--pink-main);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .step-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-list li {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .clara-note {
+      margin-top: 20px;
+      background: #fff3f7;
+      border-left: 5px solid var(--pink-main);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--choco);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--white);
+      border: 2px dashed var(--pink-soft);
+      border-radius: 20px;
+      font-weight: 700;
+      color: var(--choco-soft);
+    }
+
+    @media (max-width: 900px) {
+      .app-layout {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 3px dashed var(--pink-soft);
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Stickers de pâtisserie flottants -->
+  <div class="sticker-bg" aria-hidden="true">
+    <span class="sticker" style="top:4%; left:3%; --rot:-12deg;">🎀</span>
+    <span class="sticker" style="top:14%; right:4%; --rot:10deg; animation-delay:0.8s;">🧁</span>
+    <span class="sticker" style="top:32%; left:22%; --rot:14deg; animation-delay:1.4s;">🍓</span>
+    <span class="sticker" style="top:48%; right:3%; --rot:-10deg; animation-delay:2.1s;">🍪</span>
+    <span class="sticker" style="top:68%; left:2%; --rot:8deg; animation-delay:0.5s;">🍰</span>
+    <span class="sticker" style="top:82%; right:6%; --rot:-15deg; animation-delay:1.9s;">💖</span>
+    <span class="sticker" style="top:88%; left:25%; --rot:12deg; animation-delay:1.1s;">🍫</span>
+    <span class="sticker" style="top:24%; right:20%; --rot:-8deg; animation-delay:2.6s;">✨</span>
+  </div>
+
+  <div class="app-layout">
+    <!-- Bandeau latéral gauche -->
+    <aside class="sidebar">
+      <div class="brand-card">
+        <div class="avatar">🧁</div>
+        <div class="brand-title">Les recettes de Clara</div>
+        <p class="brand-bio">Mon petit carnet sucré, 100% gourmandise & pâtisseries maison 💖</p>
+      </div>
+
+      <div>
+        <div class="sidebar-section-title">🎀 Catégories</div>
+        <div class="sidebar-cats" id="sidebarCats"></div>
+      </div>
+
+      <div>
+        <div class="sidebar-section-title">📖 Sommaire du carnet</div>
+        <div class="sommaire-box" id="sommaireBox"></div>
+      </div>
+    </aside>
+
+    <!-- Zone principale -->
+    <main class="main-content">
+      <header class="hero-banner">
+        <div class="hero-card">
+          <h1>Les recettes de Clara</h1>
+          <p>Cookies moelleux, brownies fondants, cupcakes girly & douceurs faites avec amour 🍓✨</p>
+        </div>
+      </header>
+
+      <!-- Bandeau sommaire horizontal sticky -->
+      <nav class="top-summary-bar" aria-label="Sommaire des catégories">
+        <div class="pill-nav" id="topPillNav"></div>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Chercher une recette..." />
+        </div>
+      </nav>
+
+      <div class="container">
+        <div class="breadcrumb" id="breadcrumb"></div>
+
+        <!-- Grille des recettes -->
+        <section class="recipes-grid" id="recipesGrid"></section>
+
+        <!-- Vue fiche recette détaillée -->
+        <article class="recipe-detail" id="recipeDetail"></article>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { id: 'all', label: 'Toutes', emoji: '✨' },
+      { id: 'cookies', label: 'Cookies', emoji: '🍪' },
+      { id: 'brownies', label: 'Brownies', emoji: '🍫' },
+      { id: 'cupcakes', label: 'Cupcakes', emoji: '🧁' },
+      { id: 'tartes', label: 'Tartes', emoji: '🍓' },
+      { id: 'macarons', label: 'Macarons', emoji: '🎀' },
+      { id: 'cakes', label: 'Cakes & Gâteaux', emoji: '🍰' }
+    ];
+
+    const RECIPES = [
+      {
+        id: 1,
+        cat: 'cookies',
+        title: 'Cookies triple chocolat ultra moelleux',
+        emoji: '🍪',
+        bg: 'linear-gradient(135deg, #ffe8d6, #ffd6e0)',
+        time: '25 min',
+        diff: 'Facile',
+        desc: 'Croustillants sur les bords, fondants au cœur avec des pépites de chocolat noir, lait et blanc.',
+        ingredients: ['150g de beurre mou', '120g de cassonade', '1 œuf', '220g de farine', '1/2 sachet de levure', '180g de 3 chocolats en pépites'],
+        steps: [
+          'Crémez le beurre mou avec la cassonade jusqu’à obtenir une texture lisse.',
+          'Ajoutez l’œuf puis incorporez la farine et la levure sans trop travailler la pâte.',
+          'Ajoutez les pépites de chocolat et formez des boules espacées sur une plaque.',
+          'Enfournez 10 minutes à 180°C : ils doivent rester légèrement mous en sortant.'
+        ],
+        note: 'Mon secret : je mets toujours 3 ou 4 pépites sur le dessus juste après la sortie du four pour un rendu trop joli !'
+      },
+      {
+        id: 2,
+        cat: 'cookies',
+        title: 'Cookies fraise & chocolat blanc',
+        emoji: '🍓',
+        bg: 'linear-gradient(135deg, #ffdce5, #fff0f5)',
+        time: '30 min',
+        diff: 'Facile',
+        desc: 'Des cookies tout roses et ultra girly au chocolat blanc fondant et morceaux de fraises.',
+        ingredients: ['120g de beurre', '100g de sucre blanc', '1 œuf', '200g de farine', '100g de chocolat blanc', '80g de fraises séchées ou fraîches'],
+        steps: [
+          'Mélangez le beurre fondu refroidi avec le sucre et l’œuf.',
+          'Incorporez la farine et les morceaux de chocolat blanc.',
+          'Ajoutez délicatement les fraises coupées en petits dés.',
+          'Faites cuire 11 minutes à 180°C et laissez refroidir sur une grille.'
+        ],
+        note: 'Parfaits pour un goûter entre copines avec un latte glacé !'
+      },
+      {
+        id: 3,
+        cat: 'brownies',
+        title: 'Brownie ultra fondant au cœur coulant',
+        emoji: '🍫',
+        bg: 'linear-gradient(135deg, #ead7d1, #ffdce5)',
+        time: '35 min',
+        diff: 'Facile',
+        desc: 'Une croûte craquante brillante et un intérieur hyper chocolaté qui fond en bouche.',
+        ingredients: ['200g de chocolat noir', '150g de beurre', '150g de sucre', '3 œufs', '80g de farine', '1 pincée de fleur de sel'],
+        steps: [
+          'Faites fondre ensemble le chocolat noir et le beurre au bain-marie.',
+          'Fouettez les œufs avec le sucre jusqu’à ce que le mélange blanchisse.',
+          'Versez le chocolat fondu, puis ajoutez la farine et la fleur de sel.',
+          'Enfournez 20 minutes à 180°C dans un moule carré.'
+        ],
+        note: 'Laissez-le refroidir 1 heure avant de le découper pour avoir des parts super nettes.'
+      },
+      {
+        id: 4,
+        cat: 'brownies',
+        title: 'Brownie marbré framboise & fromage frais',
+        emoji: '🩷',
+        bg: 'linear-gradient(135deg, #ffd1e3, #f3e0dc)',
+        time: '40 min',
+        diff: 'Moyen',
+        desc: 'Le duo parfait entre la puissance du chocolat noir et la fraîcheur acidulée de la framboise.',
+        ingredients: ['180g de chocolat noir', '120g de beurre', '120g de sucre', '2 œufs', '70g de farine', '100g de framboises', '100g de cream cheese'],
+        steps: [
+          'Préparez la base brownie et versez-la dans votre moule.',
+          'Mélangez le cream cheese avec un peu de sucre et déposez des touches sur le dessus.',
+          'Faites des marbrures avec la pointe d’un couteau et enfoncez les framboises.',
+          'Enfournez 24 minutes à 180°C.'
+        ],
+        note: 'Il est encore meilleur le lendemain après une petite nuit au frigo !'
+      },
+      {
+        id: 5,
+        cat: 'cupcakes',
+        title: 'Cupcakes vanille & glaçage rose bonbon',
+        emoji: '🧁',
+        bg: 'linear-gradient(135deg, #fff0f6, #ffd4e5)',
+        time: '45 min',
+        diff: 'Moyen',
+        desc: 'Des petits gâteaux nuages à la vanille avec un glaçage crémeux poché en spirale et des paillettes.',
+        ingredients: ['120g de farine', '100g de sucre', '2 œufs', '100g de beurre', '1 c.à.c d’extrait de vanille', '200g de mascarpone', '100g de sucre glace'],
+        steps: [
+          'Fouettez le beurre et le sucre, ajoutez les œufs et la vanille puis la farine.',
+          'Répartissez dans des caissettes et cuisez 18 minutes à 180°C.',
+          'Montez le mascarpone avec le sucre glace et une pointe de colorant rose.',
+          'Pochez le glaçage une fois les cupcakes complètement froids.'
+        ],
+        note: 'Ajoutez des perles en sucre dorées pour l’effet princesse ✨'
+      },
+      {
+        id: 6,
+        cat: 'cupcakes',
+        title: 'Cupcakes cœur Nutella & chantilly',
+        emoji: '🎀',
+        bg: 'linear-gradient(135deg, #f8e5e5, #ffdce5)',
+        time: '40 min',
+        diff: 'Facile',
+        desc: 'Un gâteau moelleux au cacao qui cache une surprise ultra gourmande au centre.',
+        ingredients: ['100g de farine', '30g de cacao', '100g de sucre', '2 œufs', '80g de beurre', '12 c.à.c de Nutella', '20cl de crème liquide'],
+        steps: [
+          'Préparez la pâte au cacao et faites cuire 18 minutes à 180°C.',
+          'Creusez légèrement le centre et garnissez d’une cuillère de pâte à tartiner.',
+          'Fouettez la crème très froide en chantilly et décorez le dessus.'
+        ],
+        note: 'Un succès assuré à chaque anniversaire !'
+      },
+      {
+        id: 7,
+        cat: 'tartes',
+        title: 'Tarte aux fraises & crème pâtissière vanille',
+        emoji: '🍓',
+        bg: 'linear-gradient(135deg, #ffe0e6, #fff5d6)',
+        time: '55 min',
+        diff: 'Moyen',
+        desc: 'Une pâte sablée dorée, une crème onctueuse à la vanille et des fraises bien juteuses.',
+        ingredients: ['1 pâte sablée', '500g de fraises', '50cl de lait', '4 jaunes d’œufs', '80g de sucre', '40g de maïzena', '1 gousse de vanille'],
+        steps: [
+          'Faites cuire la pâte sablée à blanc 20 minutes à 180°C.',
+          'Chauffez le lait avec la vanille, versez sur les jaunes blanchis avec le sucre et la maïzena.',
+          'Faites épaissir à feu doux puis laissez refroidir au frais.',
+          'Garnissez le fond de tarte et disposez joliment les fraises.'
+        ],
+        note: 'Je passe un léger pinceau de confiture de fraise diluée pour que les fruits brillent.'
+      },
+      {
+        id: 8,
+        cat: 'tartes',
+        title: 'Tartelette citron meringuée girly',
+        emoji: '🍋',
+        bg: 'linear-gradient(135deg, #fff8d6, #ffe3ec)',
+        time: '50 min',
+        diff: 'Moyen',
+        desc: 'Acidulée, fraîche et surmontée d’une meringue italienne toute douce et légère.',
+        ingredients: ['1 pâte sablée', '3 citrons', '3 œufs', '150g de sucre', '80g de beurre', '2 blancs d’œufs pour la meringue'],
+        steps: [
+          'Cuisez les fonds de tartelettes à blanc.',
+          'Réalisez le lemon curd au bain-marie et laissez refroidir.',
+          'Garnissez les tartelettes, pochez la meringue et dorez légèrement au chalumeau.'
+        ],
+        note: 'L’équilibre parfait entre le sucré et le peps du citron !'
+      },
+      {
+        id: 9,
+        cat: 'macarons',
+        title: 'Macarons framboise & rose',
+        emoji: '🎀',
+        bg: 'linear-gradient(135deg, #ffd1e3, #fff0f5)',
+        time: '1h10',
+        diff: 'Avancé',
+        desc: 'Des coques toutes lisses et brillantes avec une ganache délicatement parfumée.',
+        ingredients: ['100g de poudre d’amande', '100g de sucre glace', '80g de blancs d’œufs', '80g de sucre', '100g de confiture de framboise'],
+        steps: [
+          'Mixez et tamisez la poudre d’amande avec le sucre glace.',
+          'Montez les blancs en neige ferme avec le sucre et un peu de colorant rose.',
+          'Macaronnez délicatement, pochez et laissez croûter 30 minutes.',
+          'Cuisez 13 minutes à 150°C puis garnissez de framboise.'
+        ],
+        note: 'Ne soyez pas pressée pour le croûtage : c’est le secret d’une jolie collerette !'
+      },
+      {
+        id: 10,
+        cat: 'macarons',
+        title: 'Macarons vanille & caramel beurre salé',
+        emoji: '🍯',
+        bg: 'linear-gradient(135deg, #ffefd5, #ffe0eb)',
+        time: '1h10',
+        diff: 'Avancé',
+        desc: 'Une douceur fondante au bon goût de caramel maison et une touche de fleur de sel.',
+        ingredients: ['100g de poudre d’amande', '100g de sucre glace', '80g de blancs d’œufs', '80g de sucre', '1 pot de caramel beurre salé'],
+        steps: [
+          'Réalisez vos coques de macarons comme la recette classique.',
+          'Une fois refroidies, garnissez-les d’une noix de caramel beurre salé.',
+          'Placez au frais 24 heures avant de déguster.'
+        ],
+        note: 'La texture est juste incroyable le lendemain !'
+      },
+      {
+        id: 11,
+        cat: 'cakes',
+        title: 'Cake marbré vanille chocolat façon nuage',
+        emoji: '🍰',
+        bg: 'linear-gradient(135deg, #f3e2dc, #ffe4ec)',
+        time: '55 min',
+        diff: 'Facile',
+        desc: 'Le classique de l’enfance revisité pour un moelleux incomparable au petit-déjeuner.',
+        ingredients: ['3 œufs', '150g de sucre', '150g de beurre fondu', '220g de farine', '1 sachet de levure', '10cl de lait', '30g de cacao'],
+        steps: [
+          'Battez les œufs et le sucre, puis ajoutez le beurre, le lait, la farine et la levure.',
+          'Divisez la pâte en deux et ajoutez le cacao dans une des moitiés.',
+          'Alternez les couches dans un moule à cake beurré.',
+          'Enfournez 40 minutes à 180°C.'
+        ],
+        note: 'Un trait de beurre sur la pâte avant cuisson donne une super jolie fente dorée !'
+      },
+      {
+        id: 12,
+        cat: 'cakes',
+        title: 'Layer cake fraise chantilly (Pink Cake)',
+        emoji: '🎂',
+        bg: 'linear-gradient(135deg, #ffd6e7, #fff0f6)',
+        time: '1h30',
+        diff: 'Avancé',
+        desc: 'Le gâteau d’anniversaire ultime : plusieurs étages de génoise légère, crème fouettée et fraises.',
+        ingredients: ['4 œufs', '120g de sucre', '120g de farine', '30cl de crème liquide', '200g de mascarpone', '300g de fraises fraîches'],
+        steps: [
+          'Réalisez une génoise légère et coupez-la en 3 disques égaux.',
+          'Montez la crème et le mascarpone avec du sucre glace et un soupçon de rose.',
+          'Alternez génoise, crème et fraises coupées en tranches.',
+          'Lissez l’extérieur et décorez de fraises et paillettes comestibles.'
+        ],
+        note: 'Le gâteau le plus photogénique de tout mon carnet !'
+      }
+    ];
+
+    let activeCat = 'all';
+    let searchTerm = '';
+
+    const sidebarCatsEl = document.getElementById('sidebarCats');
+    const topPillNavEl = document.getElementById('topPillNav');
+    const sommaireBoxEl = document.getElementById('sommaireBox');
+    const recipesGridEl = document.getElementById('recipesGrid');
+    const recipeDetailEl = document.getElementById('recipeDetail');
+    const breadcrumbEl = document.getElementById('breadcrumb');
+    const searchInputEl = document.getElementById('searchInput');
+
+    function getCount(catId) {
+      if (catId === 'all') return RECIPES.length;
+      return RECIPES.filter(r => r.cat === catId).length;
+    }
+
+    function renderNavigation() {
+      // Sidebar
+      sidebarCatsEl.innerHTML = CATEGORIES.map(cat => `
+        <button class="cat-btn ${activeCat === cat.id ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
+          <span>${cat.emoji} ${cat.label}</span>
+          <span class="badge">${getCount(cat.id)}</span>
+        </button>
+      `).join('');
+
+      // Bandeau horizontal sticky
+      topPillNavEl.innerHTML = CATEGORIES.map(cat => `
+        <button class="pill-btn ${activeCat === cat.id ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
+          <span>${cat.emoji} ${cat.label}</span>
+          <span class="pill-count">${getCount(cat.id)}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderSommaire() {
+      const groups = CATEGORIES.filter(c => c.id !== 'all');
+      sommaireBoxEl.innerHTML = groups.map(g => {
+        const items = RECIPES.filter(r => r.cat === g.id);
+        return `
+          <div class="sommaire-group">
+            <div class="sommaire-group-title">${g.emoji} ${g.label}</div>
+            ${items.map(r => `
+              <button class="sommaire-link" onclick="openRecipe(${r.id})">• ${r.title}</button>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      activeCat = catId;
+      recipeDetailEl.classList.remove('active');
+      recipesGridEl.style.display = 'grid';
+      renderNavigation();
+      renderRecipes();
+    }
+
+    function renderRecipes() {
+      const filtered = RECIPES.filter(r => {
+        const matchCat = activeCat === 'all' || r.cat === activeCat;
+        const matchSearch = r.title.toLowerCase().includes(searchTerm) || r.desc.toLowerCase().includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+
+      const currentCat = CATEGORIES.find(c => c.id === activeCat);
+      breadcrumbEl.innerHTML = `
+        <span>Sommaire &gt; <strong>${currentCat.emoji} ${currentCat.label}</strong></span>
+        <span>${filtered.length} recette${filtered.length > 1 ? 's' : ''}</span>
+      `;
+
+      if (filtered.length === 0) {
+        recipesGridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Oups ! Aucune recette ne correspond à ta recherche 🍪</div>`;
+        return;
+      }
+
+      recipesGridEl.innerHTML = filtered.map(r => {
+        const catInfo = CATEGORIES.find(c => c.id === r.cat);
+        return `
+          <div class="recipe-card" onclick="openRecipe(${r.id})">
+            <div class="card-cover" style="background: ${r.bg}">
+              <span class="card-cat-tag">${catInfo.emoji} ${catInfo.label}</span>
+              <span>${r.emoji}</span>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">${r.title}</h2>
+              <p class="card-desc">${r.desc}</p>
+              <div class="card-meta">
+                <span>⏱ ${r.time}</span>
+                <span>⭐ ${r.diff}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openRecipe(id) {
+      const r = RECIPES.find(item => item.id === id);
+      if (!r) return;
+      const catInfo = CATEGORIES.find(c => c.id === r.cat);
+
+      recipesGridEl.style.display = 'none';
+      breadcrumbEl.innerHTML = `<span>Sommaire &gt; ${catInfo.emoji} ${catInfo.label} &gt; <strong>${r.title}</strong></span>`;
+      recipeDetailEl.innerHTML = `
+        <button class="back-btn" onclick="closeRecipe()">← Retour aux recettes</button>
+        <div class="detail-header">
+          <div class="detail-emoji">${r.emoji}</div>
+          <div>
+            <h2 class="detail-title">${r.title}</h2>
+            <p style="font-weight:700; color:var(--choco-soft);">⏱ ${r.time} &nbsp;•&nbsp; ⭐ ${r.diff} &nbsp;•&nbsp; ${catInfo.emoji} ${catInfo.label}</p>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-box">
+            <h3>🛒 Ingrédients</h3>
+            ${r.ingredients.map(ing => `
+              <label class="ing-item">
+                <input type="checkbox" />
+                <span>${ing}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="detail-box">
+            <h3>👩‍🍳 Préparation</h3>
+            <ol class="step-list">
+              ${r.steps.map(step => `<li>${step}</li>`).join('')}
+            </ol>
+          </div>
+        </div>
+        <div class="clara-note">💖 <strong>Le petit mot de Clara :</strong> ${r.note}</div>
+      `;
+      recipeDetailEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeRecipe() {
+      recipeDetailEl.classList.remove('active');
+      recipesGridEl.style.display = 'grid';
+      renderRecipes();
+    }
+
+    searchInputEl.addEventListener('input', (e) => {
+      searchTerm = e.target.value.toLowerCase().trim();
+      recipeDetailEl.classList.remove('active');
+      recipesGridEl.style.display = 'grid';
+      renderRecipes();
+    });
+
+    renderNavigation();
+    renderSommaire();
+    renderRecipes();
+  </script>
+</body>
+</html>
